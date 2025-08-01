@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: UserRegistration
+  datasource:
+    url: jdbc:mysql://localhost:3306/user_registration?createDatabaseIfNotExist=true
+    username: root
+    password: MyNewPass123!
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
