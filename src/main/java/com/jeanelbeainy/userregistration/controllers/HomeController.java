@@ -42,11 +42,12 @@ public class HomeController {
 
     @PostMapping("/profile/edit")
     public String editProfile(Model model,
+                              Principal principal,
                               @Valid @ModelAttribute RegisterDto registerDto,
                               BindingResult bindingResult) {
 
         try {
-            AppUser user = appUserRepository.findByEmail(registerDto.getEmail());
+            AppUser user = appUserRepository.findByEmail(principal.getName());
             model.addAttribute("user", user);
 
             if(bindingResult.hasErrors())
