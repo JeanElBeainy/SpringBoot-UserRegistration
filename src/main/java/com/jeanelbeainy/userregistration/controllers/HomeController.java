@@ -2,9 +2,12 @@ package com.jeanelbeainy.userregistration.controllers;
 
 import com.jeanelbeainy.userregistration.Repositories.AppUserRepository;
 import com.jeanelbeainy.userregistration.models.AppUser;
+import com.jeanelbeainy.userregistration.models.RegisterDto;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import java.security.Principal;
 
@@ -33,24 +36,34 @@ public class HomeController {
     @GetMapping("/profile/edit")
     public String editProfile(Model model, Principal principal) {
         AppUser registerDto = appUserRepository.findByEmail(principal.getName());
-        model.addAttribute("RegisterDto", registerDto);
-
+        model.addAttribute("registerDto", registerDto);
         return "edit";
     }
-//
-//    @PostMapping("/profile/edit")
-//    public String editProfile(Model model, @RequestParam int id,
-//                              @Valid @ModelAttribute RegisterDto userDto) {
-//        try {
-//            AppUser user = appUserRepository.findById(id);
-//            user.setFirstName(userDto.getFirstName());
-//            user.setLastName(userDto.getLastName());
-//            user.setEmail(userDto.getEmail());
-//            user.setPhone(userDto.getPhone());
-//            user.setAddress(userDto.getAddress());
-//        } catch (Exception e) {
-//            System.out.println(e.getMessage());
-//        }
-//        return "redirect:/profile";
-//    }
+
+    @PostMapping("/profile/edit")
+    public String editProfile(Model model,
+                              @Valid @ModelAttribute RegisterDto registerDto,
+                              BindingResult bindingResult) {
+
+        try {
+            AppUser user = appUserRepository.findByEmail(registerDto.getEmail());
+            model.addAttribute("user", user);
+
+            if(bindingResult.hasErrors())
+                return "edit";
+
+            System.out.println("Post request profile edit");
+
+            user.setFirstName(registerDto.getFirstName());
+            user.setLastName(registerDto.getLastName());
+            user.setPhone(registerDto.getPhone());
+            user.setAddress(registerDto.getAddress());
+
+            appUserRepository.save(user);
+
+        } catch (Exception e) {
+            System.out.println("Exception during post profile edit: " + e.getMessage());
+        }
+        return "profile";
+    }
 }
