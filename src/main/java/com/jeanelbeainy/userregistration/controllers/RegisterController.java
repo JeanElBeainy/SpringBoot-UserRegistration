@@ -1,6 +1,7 @@
 package com.jeanelbeainy.userregistration.controllers;
 
 import com.jeanelbeainy.userregistration.Repositories.AppUserRepository;
+import com.jeanelbeainy.userregistration.config.Roles;
 import com.jeanelbeainy.userregistration.models.AppUser;
 import com.jeanelbeainy.userregistration.models.RegisterDto;
 import jakarta.validation.Valid;
@@ -59,7 +60,7 @@ public class RegisterController {
             appUser.setPhone(registerDto.getPhone());
             appUser.setAddress(registerDto.getAddress());
             appUser.setPassword(bCryptPasswordEncoder.encode(registerDto.getPassword()));
-            appUser.setRole("USER");
+            appUser.setRole(Roles.USER.name());
             appUser.setCreatedAt(new Date());
             appUserRepository.save(appUser);
 
