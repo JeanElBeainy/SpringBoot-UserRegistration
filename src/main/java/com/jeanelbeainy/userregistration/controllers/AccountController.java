@@ -11,21 +11,23 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.security.Principal;
 
 @Controller
+@RequestMapping("/profile")
 public class AccountController {
 
     @Autowired
     private AppUserRepository appUserRepository;
 
-    @GetMapping("/profile")
+    @GetMapping
     public String profile() {
         return "profile";
     }
 
-    @GetMapping("/profile/edit")
+    @GetMapping("/edit")
     public String editProfile(Model model, Principal principal) {
         AppUser registerDto = appUserRepository.findByEmail(principal.getName());
         UpdateUserRequest updateUserRequest = new UpdateUserRequest(principal.getName());
@@ -38,7 +40,7 @@ public class AccountController {
         return "edit";
     }
 
-    @PostMapping("/profile/edit")
+    @PostMapping("/edit")
     public String editProfile(Model model,
                               Principal principal,
                               @Valid @ModelAttribute UpdateUserRequest updateUserRequest,

@@ -13,15 +13,17 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.Date;
 
 @Controller
+@RequestMapping("/register")
 public class RegisterController {
     @Autowired
     private AppUserRepository appUserRepository;
 
-    @GetMapping("/register")
+    @GetMapping
     public String register(Model model) {
         RegisterDto registerDto = new RegisterDto();
         model.addAttribute(registerDto);
@@ -29,7 +31,7 @@ public class RegisterController {
         return "register";
     }
 
-    @PostMapping("/register")
+    @PostMapping
     public String register(Model model, @Valid @ModelAttribute RegisterDto registerDto, BindingResult bindingResult) {
         if(!registerDto.getPassword().equals(registerDto.getConfirmPassword())) {
             bindingResult.addError(new FieldError(
