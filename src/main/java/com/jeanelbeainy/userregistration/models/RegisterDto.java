@@ -7,6 +7,8 @@ import lombok.Data;
 
 @Data
 public class RegisterDto {
+
+    private int id;
     @NotEmpty
     private String firstName;
 
