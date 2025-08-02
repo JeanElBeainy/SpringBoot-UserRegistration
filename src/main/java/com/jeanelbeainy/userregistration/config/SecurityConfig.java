@@ -18,13 +18,13 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/").permitAll()
                         .requestMatchers("/contact").permitAll()
-                        .requestMatchers("/store/**").permitAll()
+                        .requestMatchers("/store/**").hasRole("USER")
                         .requestMatchers("/register").permitAll()
                         .requestMatchers("/login").permitAll()
-                        .requestMatchers("/logout").permitAll()
+                        .requestMatchers("/logout").hasRole("USER")
                         .anyRequest().authenticated()
                 )
-                .formLogin(form -> form.defaultSuccessUrl("/", true)
+                .formLogin(form -> form.defaultSuccessUrl("/store", true)
                 )
                 .logout(config -> config.logoutSuccessUrl("/"))
                 .build();

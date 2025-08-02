@@ -17,4 +17,9 @@ public class HomeController {
     public String contact() {
         return "contact";
     }
+
+    @GetMapping("/store")
+    public String store() {
+        return "store";
+    }
 }
