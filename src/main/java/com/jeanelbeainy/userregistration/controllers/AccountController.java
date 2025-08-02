@@ -2,73 +2,72 @@ package com.jeanelbeainy.userregistration.controllers;
 
 import com.jeanelbeainy.userregistration.Repositories.AppUserRepository;
 import com.jeanelbeainy.userregistration.models.AppUser;
-import com.jeanelbeainy.userregistration.models.RegisterDto;
+import com.jeanelbeainy.userregistration.models.UpdateUserRequest;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.validation.FieldError;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
-import java.util.Date;
+
+import java.security.Principal;
 
 @Controller
 public class AccountController {
+
     @Autowired
     private AppUserRepository appUserRepository;
 
-    @GetMapping("/register")
-    public String register(Model model) {
-        RegisterDto registerDto = new RegisterDto();
-        model.addAttribute(registerDto);
-        model.addAttribute("success", false);
-        return "register";
+    @GetMapping("/profile")
+    public String profile() {
+        return "profile";
     }
 
-    @PostMapping("/register")
-    public String register(Model model, @Valid @ModelAttribute RegisterDto registerDto, BindingResult bindingResult) {
-        if(!registerDto.getPassword().equals(registerDto.getConfirmPassword())) {
-            bindingResult.addError(new FieldError(
-                    "registerDto", "confirmPassword", "Passwords do not match"
-            ));
-        }
+    @GetMapping("/profile/edit")
+    public String editProfile(Model model, Principal principal) {
+        AppUser registerDto = appUserRepository.findByEmail(principal.getName());
+        UpdateUserRequest updateUserRequest = new UpdateUserRequest(principal.getName());
+        updateUserRequest.setFirstName(registerDto.getFirstName());
+        updateUserRequest.setLastName(registerDto.getLastName());
+        updateUserRequest.setPhone(registerDto.getPhone());
+        updateUserRequest.setAddress(registerDto.getAddress());
 
-        AppUser appUser = appUserRepository.findByEmail(registerDto.getEmail());
-        if(appUser != null) {
-            bindingResult.addError(new FieldError(
-                    "registerDto", "email", "Email already exists"
-            ));
-        }
+        model.addAttribute("registerDto", updateUserRequest);
+        return "edit";
+    }
 
-        if(bindingResult.hasErrors()) {
-            return "register";
-        }
+    @PostMapping("/profile/edit")
+    public String editProfile(Model model,
+                              Principal principal,
+                              @Valid @ModelAttribute UpdateUserRequest updateUserRequest,
+                              BindingResult bindingResult) {
 
         try {
-            var bCryptPasswordEncoder = new BCryptPasswordEncoder();
-            appUser = new AppUser();
-            appUser.setFirstName(registerDto.getFirstName());
-            appUser.setLastName(registerDto.getLastName());
-            appUser.setEmail(registerDto.getEmail());
-            appUser.setPhone(registerDto.getPhone());
-            appUser.setAddress(registerDto.getAddress());
-            appUser.setPassword(bCryptPasswordEncoder.encode(registerDto.getPassword()));
-            appUser.setRole("USER");
-            appUser.setCreatedAt(new Date());
-            appUserRepository.save(appUser);
+            AppUser user = appUserRepository.findByEmail(principal.getName());
+            model.addAttribute("user", user);
 
-            model.addAttribute("registerDto", new RegisterDto());
-            model.addAttribute("success", true);
+            if(bindingResult.hasErrors())
+                return "edit";
+
+            System.out.println("Post request profile edit");
+            System.out.println(user);
+            System.out.println(updateUserRequest);
+
+            user.setFirstName(updateUserRequest.getFirstName());
+            user.setLastName(updateUserRequest.getLastName());
+            user.setPhone(updateUserRequest.getPhone());
+            user.setAddress(updateUserRequest.getAddress());
+
+            System.out.println(user);
+            System.out.println(updateUserRequest);
+
+            appUserRepository.save(user);
 
         } catch (Exception e) {
-            bindingResult.addError(
-                    new FieldError("registerDto", "firstName", e.getMessage())
-            );
+            System.out.println("Exception during post profile edit: " + e.getMessage());
         }
-
-        return "register";
+        return "profile";
     }
 }
