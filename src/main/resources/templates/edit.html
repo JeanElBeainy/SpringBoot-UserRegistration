@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit Profile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+</head>
+<body>
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 mx-auto rounded border p-4 m-4">
+            <h2 class="text-center mb-5">Edit Profile</h2>
+
+            <form method="post" th:object="${RegisterDto}">
+                <div class="row mb-3">
+                    <label class="col-sm-4 col-form-label">User ID</label>
+                    <div class="col-sm-8">
+                        <input readonly class="form-control-plaintext">
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <label class="col-sm-4 col-form-label">First Name</label>
+                    <div class="col-sm-8">
+                        <input class="form-control" th:field="${RegisterDto.firstName}" placeholder="Enter your first name">
+                        <p th:if="${#fields.hasErrors('firstName')}" th:errorclass="text-danger"
+                           th:errors="${RegisterDto.firstName}"></p>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <label class="col-sm-4 col-form-label">Last Name</label>
+                    <div class="col-sm-8">
+                        <input class="form-control" th:field="${RegisterDto.lastName}" placeholder="Enter your last name">
+                        <p th:if="${#fields.hasErrors('lastName')}" th:errorclass="text-danger"
+                           th:errors="${RegisterDto.lastName}"></p>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <label class="col-sm-4 col-form-label">Email Address</label>
+                    <div class="col-sm-8">
+                        <input class="form-control" type="email" th:field="${RegisterDto.email}" placeholder="Enter your email address">
+                        <p th:if="${#fields.hasErrors('email')}" th:errorclass="text-danger"
+                           th:errors="${RegisterDto.email}"></p>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <label class="col-sm-4 col-form-label">Phone Number</label>
+                    <div class="col-sm-8">
+                        <input class="form-control" type="tel" th:field="${RegisterDto.phone}" placeholder="Enter your phone number">
+                        <p th:if="${#fields.hasErrors('phone')}" th:errorclass="text-danger"
+                           th:errors="${RegisterDto.phone}"></p>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <label class="col-sm-4 col-form-label">Address</label>
+                    <div class="col-sm-8">
+                        <textarea class="form-control" rows="3" th:field="${RegisterDto.address}" placeholder="Enter your full address"></textarea>
+                        <p th:if="${#fields.hasErrors('address')}" th:errorclass="text-danger"
+                           th:errors="${RegisterDto.address}"></p>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+</body>
+</html>
