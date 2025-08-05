@@ -2,6 +2,7 @@ package com.jeanelbeainy.userregistration.controllers;
 
 import com.jeanelbeainy.userregistration.Repositories.AppUserRepository;
 import com.jeanelbeainy.userregistration.config.Roles;
+import com.jeanelbeainy.userregistration.mappers.UserMapper;
 import com.jeanelbeainy.userregistration.models.AppUser;
 import com.jeanelbeainy.userregistration.models.RegisterDto;
 import jakarta.validation.Valid;
@@ -23,6 +24,9 @@ import java.util.Date;
 public class RegisterController {
     @Autowired
     private AppUserRepository appUserRepository;
+
+    @Autowired
+    private UserMapper userMapper;
 
     @GetMapping
     public String register(Model model) {
@@ -53,12 +57,7 @@ public class RegisterController {
 
         try {
             var bCryptPasswordEncoder = new BCryptPasswordEncoder();
-            appUser = new AppUser();
-            appUser.setFirstName(registerDto.getFirstName());
-            appUser.setLastName(registerDto.getLastName());
-            appUser.setEmail(registerDto.getEmail());
-            appUser.setPhone(registerDto.getPhone());
-            appUser.setAddress(registerDto.getAddress());
+            appUser = userMapper.toEntity(registerDto);
             appUser.setPassword(bCryptPasswordEncoder.encode(registerDto.getPassword()));
             appUser.setRole(Roles.USER.name());
             appUser.setCreatedAt(new Date());
