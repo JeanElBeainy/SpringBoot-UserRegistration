@@ -6,6 +6,7 @@ import com.jeanelbeainy.userregistration.mappers.UserMapper;
 import com.jeanelbeainy.userregistration.models.AppUser;
 import com.jeanelbeainy.userregistration.models.RegisterDto;
 import jakarta.validation.Valid;
+import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Controller;
@@ -20,13 +21,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import java.util.Date;
 
 @Controller
+@AllArgsConstructor
 @RequestMapping("/register")
 public class RegisterController {
-    @Autowired
-    private AppUserRepository appUserRepository;
 
-    @Autowired
-    private UserMapper userMapper;
+    private final AppUserRepository appUserRepository;
+    private final UserMapper userMapper;
 
     @GetMapping
     public String register(Model model) {
