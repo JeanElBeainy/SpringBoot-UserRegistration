@@ -1,10 +1,13 @@
 package com.jeanelbeainy.userregistration.controllers;
 
 import com.jeanelbeainy.userregistration.Repositories.AppUserRepository;
+import com.jeanelbeainy.userregistration.mappers.UserMapper;
 import com.jeanelbeainy.userregistration.models.AppUser;
 import com.jeanelbeainy.userregistration.models.UpdateUserRequest;
 import jakarta.validation.Valid;
+import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.userdetails.User;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -16,11 +19,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import java.security.Principal;
 
 @Controller
+@AllArgsConstructor
 @RequestMapping("/profile")
 public class AccountController {
 
-    @Autowired
-    private AppUserRepository appUserRepository;
+    private final AppUserRepository appUserRepository;
 
     @GetMapping
     public String profile() {
@@ -53,18 +56,10 @@ public class AccountController {
             if(bindingResult.hasErrors())
                 return "edit";
 
-            System.out.println("Post request profile edit");
-            System.out.println(user);
-            System.out.println(updateUserRequest);
-
             user.setFirstName(updateUserRequest.getFirstName());
             user.setLastName(updateUserRequest.getLastName());
             user.setPhone(updateUserRequest.getPhone());
             user.setAddress(updateUserRequest.getAddress());
-
-            System.out.println(user);
-            System.out.println(updateUserRequest);
-
             appUserRepository.save(user);
 
         } catch (Exception e) {

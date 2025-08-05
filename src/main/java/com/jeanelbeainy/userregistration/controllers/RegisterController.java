@@ -7,7 +7,6 @@ import com.jeanelbeainy.userregistration.models.AppUser;
 import com.jeanelbeainy.userregistration.models.RegisterDto;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -17,7 +16,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-
 import java.util.Date;
 
 @Controller
@@ -38,22 +36,19 @@ public class RegisterController {
 
     @PostMapping
     public String register(Model model, @Valid @ModelAttribute RegisterDto registerDto, BindingResult bindingResult) {
-        if(!registerDto.getPassword().equals(registerDto.getConfirmPassword())) {
+        if(!registerDto.getPassword().equals(registerDto.getConfirmPassword()))
             bindingResult.addError(new FieldError(
                     "registerDto", "confirmPassword", "Passwords do not match"
             ));
-        }
 
         AppUser appUser = appUserRepository.findByEmail(registerDto.getEmail());
-        if(appUser != null) {
+        if(appUser != null)
             bindingResult.addError(new FieldError(
                     "registerDto", "email", "Email already exists"
             ));
-        }
 
-        if(bindingResult.hasErrors()) {
+        if(bindingResult.hasErrors())
             return "register";
-        }
 
         try {
             var bCryptPasswordEncoder = new BCryptPasswordEncoder();
@@ -67,11 +62,9 @@ public class RegisterController {
             model.addAttribute("success", true);
 
         } catch (Exception e) {
-            bindingResult.addError(
-                    new FieldError("registerDto", "firstName", e.getMessage())
-            );
+            System.out.println("Exception while registering user: " + e.getMessage());
+            return "register";
         }
-
         return "register";
     }
 }
