@@ -1,5 +1,6 @@
 package com.jeanelbeainy.userregistration.models;
 
+import jakarta.validation.constraints.NotEmpty;
 import lombok.Data;
 
 @Data
